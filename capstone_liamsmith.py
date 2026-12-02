@@ -18,7 +18,7 @@ import seaborn as sns
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 200)
 
-# 1. LOAD
+# ── 1. LOAD ───────────────────────────────────────────────────
 DATA_FILE = "data/capstone_finance.csv"
 df = pd.read_csv(DATA_FILE)
 print("Raw shape:", df.shape)
@@ -26,7 +26,7 @@ print(df.head())
 df.info()
 print(df.isnull().sum())
 
-# 2. CLEAN
+# ── 2. CLEAN ──────────────────────────────────────────────────
 
 # Standardize column names
 df.columns = df.columns.str.lower().str.replace(" ", "_")
@@ -84,16 +84,21 @@ df["region"] = df["region"].fillna("Unknown")
 df = df.drop_duplicates()
 print("Clean shape:", df.shape)
 
-# 3. DERIVED COLUMNS
+# ── 3. DERIVED COLUMNS ────────────────────────────────────────
 
-# 4. DESCRIPTIVE SUMMARY
+# ── 4. DESCRIPTIVE SUMMARY ────────────────────────────────────
 
-# 5. BUSINESS QUESTION 1
+print("\nDescriptive stats (clean):")
+print(df.describe())
+print("\nProfit by region:")
+print(df.groupby("region")["profit"].sum().sort_values(ascending=False))
 
-# 6. BUSINESS QUESTION 2
+# ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 
-# 7. BUSINESS QUESTION 3
+# ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 
-# 8. SAVE CLEAN DATA
+# ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
+
+# ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv("data/clean_data.csv", index=False)
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
