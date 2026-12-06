@@ -1,5 +1,5 @@
 # ISM2411 Capstone — Small-Business Loan Portfolio Analysis
-[![Video walkthrough](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Video walkthrough](https://img.youtube.com/vi/KM0I4XH8Duo/0.jpg)](https://www.youtube.com/watch?v=KM0I4XH8Duo)
 
 ## How to Run
 
